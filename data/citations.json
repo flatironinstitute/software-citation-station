@@ -42,6 +42,39 @@
         ],
         "frequently_used": true
     },
+    "GAMERA": {
+    "tags": [
+        "2015ICRC...34..917H",
+        "2022ascl.soft03007H"
+    ],
+    "logo": "",
+    "language": [
+        "C++",
+        "Python"
+    ],
+    "category": [
+        "Gamma-ray Astrophysics",
+        "Library"
+    ],
+    "keywords": [
+        "gamma-rays",
+        "cosmic rays",
+        "neutrinos",
+        "elecromagnetic spectrum",
+        "particle spectrum",
+        "spectral evolution",
+        "lepton injection",
+        "pulsar wind nebulae",
+        "supernova remnants",
+        "active galactic nuclei"
+    ],
+    "description": "An open-source C++/python package which handles the spectral modelling of non-thermally emitting astrophysical sources in a simple and modular way",
+    "link": "https://libgamera.github.io/GAMERA/",
+    "attribution_link": "https://libgamera.github.io/GAMERA/docs/acknowledging",
+    "zenodo_doi": "",
+    "custom_citation": "",
+    "dependencies": []
+},
     "GNU Astronomy Utilities (Gnuastro)": {
     "tags": [
         "gnuastro"
