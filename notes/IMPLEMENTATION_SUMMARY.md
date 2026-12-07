@@ -51,17 +51,14 @@ Extract the Zenodo version parsing function from software.js, rewrite it in Type
 - **Security**: Explicit permissions (contents: write)
 
 ### 5. Frontend Integration (`js/software.js`)
-- New function: `get_zenodo_version_info_cached(package_name, vp)`
+- New function: `get_zenodo_version_info_cached(package_name, concept_doi, vp)`
   - Attempts to load from `data/zenodo-versions/{package-name}.json`
   - Falls back to API if cache doesn't exist
   - Maintains backward compatibility
 - Original `get_zenodo_version_info()` kept for fallback
 
-### 6. Sample Cached Data
-Repository includes a minimal example cache:
-- `data/zenodo-versions/scipy.json`
-- `data/zenodo-versions/README.md` (directory documentation)
-Other caches are generated on-demand by the fetch script or GitHub Actions.
+### 6. Cached Data
+The repository tracks a cached version list (`data/zenodo-versions/{package-name}.json`) for every package in `data/citations.json` that has a `zenodo_doi`, plus `data/zenodo-versions/README.md` (directory documentation). The GitHub Action keeps these up to date.
 
 ### 7. Build System
 - **package.json**: Scripts for build, test, fetch-versions
@@ -150,7 +147,6 @@ The caching system works automatically. No user action required.
 
 ## Future Enhancements (Optional)
 
-- Add more sample cached data
 - Implement incremental updates (only fetch changed packages)
 - Add monitoring/alerting for fetch failures
 - Consider using a single consolidated JSON file if performance is an issue

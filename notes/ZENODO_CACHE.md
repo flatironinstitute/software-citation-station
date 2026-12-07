@@ -3,7 +3,7 @@
 ## Overview
 
 This project implements a caching system for Zenodo version information to reduce API calls and improve performance.
-The repository ships only `data/zenodo-versions/scipy.json` as a lightweight example; the fetch script and CI workflow regenerate the full cache as needed.
+The repository tracks a cached version list in `data/zenodo-versions/` for every package in `data/citations.json` that has a `zenodo_doi`, and a GitHub Action refreshes them daily.
 
 ## Architecture
 
@@ -13,9 +13,11 @@ The core functionality has been extracted from `software.js` and rewritten in Ty
 
 - **`compareVersions(a: string, b: string): number`** - Compares version strings, handling semantic versioning and "v" prefixes
 - **`getZenodoVersionInfo(conceptDoi: string): Promise<ZenodoVersion[]>`** - Fetches version information from the Zenodo API with:
-  - Pagination support (up to 10 pages)
+  - Pagination support (25 records per page, up to 10 pages)
+  - URL-encoded queries and a User-Agent header identifying the project, both of which Zenodo now requires
   - Rate limiting handling (429 responses)
-  - Duplicate version filtering
+  - Retries for transient failures (HTTP 408, 500, 502, 503 and 504, and network errors), waiting 10s, 30s and then 90s, or the server's `Retry-After` time for 503s
+  - Duplicate versions resolved to the most recently updated record
   - Sorted results (newest first)
 
 ### Fetching Script (`src/fetchVersions.ts`)
@@ -26,6 +28,7 @@ A Node.js script that:
 3. Saves results to individual JSON files in `data/zenodo-versions/{package-name}.json`
 4. Overwrites previous versions each time
 5. Waits 1s between requests to reduce rate limiting
+6. Stops the whole run with an error as soon as any package fails (transient errors are retried first)
 
 ### Frontend Integration (`js/software.js`)
 
@@ -41,6 +44,7 @@ A GitHub Action that:
 - Can be manually triggered via workflow_dispatch
 - Fetches fresh version data for all packages
 - Commits and pushes changes if any updates are found
+- Also runs on pull requests, where it only reports the differences and does not commit them
 
 ## Testing
 

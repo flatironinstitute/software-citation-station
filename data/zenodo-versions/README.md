@@ -2,7 +2,7 @@
 
 This directory contains cached Zenodo version information for packages listed in `citations.json`.
 
-The repository includes only a minimal example cache (`scipy.json`) to keep the history small; run the fetch script or GitHub Action to regenerate the full set.
+There is one file for every package in `citations.json` that has a `zenodo_doi`. The site reads these first and only queries Zenodo directly for packages that aren't cached yet (for example, a package added since the last daily update).
 
 ## Structure
 
@@ -22,7 +22,7 @@ The versions are sorted from newest to oldest.
 
 ## Automatic Updates
 
-This cache is automatically updated daily at 6:00 AM UTC by the GitHub Action workflow `.github/workflows/fetch-zenodo-versions.yml`.
+This cache is automatically updated daily at 6:00 AM UTC by the GitHub Action workflow `.github/workflows/fetch-zenodo-versions.yml`, which commits and pushes any changes. The workflow also runs on pull requests, where it only reports the differences and does not commit them.
 
 ## Manual Updates
 

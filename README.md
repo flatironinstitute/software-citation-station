@@ -40,8 +40,8 @@ npm test
 
 ### Zenodo Version Caching
 
-The project includes an automated system for caching Zenodo version information. See [ZENODO_CACHE.md](ZENODO_CACHE.md) for details.
-Only `data/zenodo-versions/scipy.json` is tracked in the repository to keep history light; the fetch script/CI regenerate the full cache when run.
+The project includes an automated system for caching Zenodo version information. See [notes/ZENODO_CACHE.md](notes/ZENODO_CACHE.md) for details.
+`data/zenodo-versions/` holds one cached version list per package in `data/citations.json` that has a `zenodo_doi`. The site reads these first and only queries Zenodo directly for packages that aren't cached yet.
 
 To manually update the cache:
 ```bash
